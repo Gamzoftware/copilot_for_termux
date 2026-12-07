@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 
-args=$@
-set -e pipefail
+set -eo pipefail
 
 CURRENT_DIR=$(pwd)
 DIR_NAME=$(basename "$CURRENT_DIR")
@@ -12,4 +11,5 @@ if [[ ! -d "$COPILOT_HOME_DIR/$DIR_NAME" ]]; then
 fi
 
 proot-distro login copilot \
-    -- bash -c "cd \"$DIR_NAME\" && \$HOME/.local/bin/copilot ${args[*]}"
+    -- bash -c 'cd -- "$1" && shift && "$HOME/.local/bin/copilot" "$@"' \
+    bash "$DIR_NAME" "$@"
