@@ -23,13 +23,15 @@ proot-distro login copilot \
     ca-certificates \
     libssl3'
 # Install copilot
+green="\033[0;32m"
+reset="\033[0m"
+echo -e "${green}Installing Copilot ...${reset}"
 proot-distro login copilot \
-    -- bash -c 'export PREFIX="$HOME/.local" && \
+    -- bash -o pipefail -c 'export PREFIX="$HOME/.local" && \
     curl -fsSL https://gh.io/copilot-install | bash && \
-    echo "export PATH=\"\$HOME/.local/bin:\$PATH\"" >> ~/.bashrc' \
-    </dev/null \
-    >/dev/null
+    echo "export PATH=\"\$HOME/.local/bin:\$PATH\"" >> ~/.bashrc'
 echo "alias copilot=\"$WORK_DIR/copilot.sh\"" >>"$HOME/.bashrc"
-source "$HOME/.bashrc"
 
-echo "Installation complete. You can now use the 'copilot' command."
+echo -e "${green}Installation complete!${reset}!"
+echo "Open a new termux session or run 'source ~/.bashrc' to use the 'copilot' command."
+exit 0
